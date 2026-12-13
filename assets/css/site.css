@@ -326,6 +326,104 @@ p { margin: 0 0 1em; }
 .js .teaser-media.reveal img { clip-path: inset(0 0 100% 0); transform: scale(1.1); transition: clip-path 1.3s var(--ease), transform 1.8s var(--ease); }
 .js .teaser-media.reveal.in img { clip-path: inset(0 0 0 0); transform: none; }
 
+/* ---------- colour blend: red, blue, black and grey from the profile PDF ---------- */
+:root {
+  --red-dark: #8a1520;
+  --blend: linear-gradient(100deg, var(--red) 0%, #6a2a5c 45%, var(--blue) 100%);
+  --blend-dark: linear-gradient(120deg, #000 0%, #1a1f3a 40%, var(--blue) 70%, var(--red) 100%);
+}
+/* thin red-to-blue line under the header and above the footer */
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--blend); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.site-header.scrolled::after, .site-header:not(.scrolled):not(.has-hero *)::after { transform: scaleX(1); }
+body:not(.has-hero) .site-header::after { transform: scaleX(1); }
+.site-footer { position: relative; }
+.site-footer::before { content: ""; display: block; height: 6px; background: var(--blend); }
+
+/* eyebrows: red with a small red-blue mark */
+.eyebrow { color: var(--red); font-weight: 600; font-size: 15px; letter-spacing: .02em; display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 22px; height: 3px; background: var(--blend); flex: none; }
+.hero .eyebrow, .page-hero .eyebrow { color: #fff; }
+.hero .eyebrow::before, .page-hero .eyebrow::before { background: var(--red); }
+.section-head h2::after, .cta-band h2::after { content: ""; display: block; width: 64px; height: 4px; margin-top: 18px; background: var(--blend); }
+
+/* buttons: red primary, blue secondary */
+.btn { background: var(--red); }
+.btn:hover { background: var(--red-dark); }
+.btn.alt, .header-cta .btn { background: var(--blue); }
+.btn.alt:hover, .header-cta .btn:hover { background: var(--blue-dark); }
+.has-hero .site-header.scrolled .header-cta .btn, .has-hero .site-header.menu-open .header-cta .btn { background: var(--red); }
+.btn.light:hover { background: var(--red); color: #fff; }
+.btn.outline-light:hover { background: var(--blue); color: #fff; box-shadow: none; }
+.btn.ghost:hover { background: var(--blue); color: #fff; }
+.arrow-link { color: var(--red); }
+.arrow-link:hover { color: var(--blue); }
+.tile .more { color: var(--red); }
+.tile:hover h3, .product-card:hover h3, .icon-row a:hover strong, .mega-panel li a:hover { color: var(--red); }
+
+/* hero: dark-to-blue tint with a red glow */
+.hero::after { background: linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(32,70,138,.35) 50%, rgba(0,0,0,0) 78%), radial-gradient(circle at 0% 100%, rgba(173,28,40,.45), rgba(173,28,40,0) 45%); }
+.page-hero::after { background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.6) 80%), linear-gradient(90deg, rgba(173,28,40,.35), rgba(32,70,138,.25) 60%, rgba(0,0,0,0)); }
+
+/* category bar: grey with red underline on hover */
+.icon-row a { border-bottom: 3px solid transparent; }
+.icon-row a:hover { border-bottom-color: var(--red); }
+
+/* group cards: red-to-blue overlay on hover */
+.group-card:hover::after { background: linear-gradient(200deg, rgba(32,70,138,.15) 0%, rgba(32,70,138,.55) 45%, rgba(173,28,40,.85) 100%); }
+.group-card .label small { color: #fff; font-weight: 700; }
+.group-card .label small::before { content: ""; display: inline-block; width: 18px; height: 3px; background: var(--red); vertical-align: middle; margin-right: 8px; }
+
+/* pillars: numbers blended red to blue */
+.pillars > div { border-top: 3px solid transparent; border-image: var(--blend) 1; }
+.pillars .n { background: var(--blend); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* teaser: blue panel with red details */
+.teaser { background: var(--blue); color: #fff; }
+.teaser-text p, .teaser .lead { color: #e3e8f2; }
+.teaser .eyebrow { color: #fff; }
+.teaser .eyebrow::before { background: var(--red); }
+.teaser .check li { border-color: rgba(255,255,255,.2); }
+.teaser .btn { background: var(--red); }
+.teaser .btn:hover { background: #fff; color: var(--ink); }
+.teaser.reverse { background: var(--ink); }
+
+/* CTA band: full colour blend */
+.cta-band { background: var(--blend-dark); color: #fff; border: 0; }
+.cta-band p { color: #e6e6ee; }
+.cta-band .eyebrow { color: #fff; }
+.cta-band .eyebrow::before { background: var(--red); }
+.cta-band h2::after { background: var(--red); }
+.cta-band .btn { background: #fff; color: var(--ink); }
+.cta-band .btn:hover { background: var(--red); color: #fff; }
+
+/* footer: blue band with red bits, black bottom bar */
+.footer-main { background: linear-gradient(160deg, var(--blue) 0%, #1a3570 60%, #241f45 100%); }
+.footer-cols h4 { color: #fff; }
+.footer-cols h4::after { content: ""; display: block; width: 24px; height: 3px; background: var(--red); margin-top: 10px; }
+.footer-big::after { color: var(--red); }
+
+/* lists, filters, side menu, tables */
+.chip[aria-pressed="true"] { background: var(--red); }
+.chip:hover { background: var(--blue); color: #fff; }
+.sidenav a:hover { color: var(--red); border-left-color: var(--red); }
+.sidenav a[aria-current="page"] { color: var(--red); border-left-color: var(--red); }
+.spec thead th { border-bottom: 3px solid transparent; border-image: var(--blend) 1; }
+.spec.variants tbody th { color: var(--red); }
+.product-card .code { color: var(--red); font-weight: 600; }
+.product-info .muted { color: var(--red); font-weight: 600; }
+.carousel-controls button:hover { background: var(--red); }
+.office { border-top: 3px solid transparent; border-image: var(--blend) 1; }
+.office .eyebrow { color: var(--red); }
+.note-box { border-left-color: var(--red); }
+.doc-icon { background: var(--blend); }
+.cat-card { border-left: 4px solid var(--red); }
+.cat-card:hover { border-left-color: var(--blue); }
+.mega { border-top: 3px solid transparent; border-image: var(--blend) 1; }
+.mega-groups button[aria-selected="true"] { color: var(--red); }
+.mainnav > a::after, .mainnav > .has-mega > button::before { background: var(--red); }
+.section.stone { background: linear-gradient(180deg, var(--grey-2), var(--grey) 100%); }
+::selection { background: var(--red); color: #fff; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
   .icon-row { grid-template-columns: repeat(5, 1fr); row-gap: 14px; }
