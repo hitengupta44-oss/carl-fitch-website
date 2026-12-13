@@ -3,11 +3,42 @@
 (function () {
   'use strict';
   var header = document.querySelector('.site-header');
+  document.documentElement.classList.add('js');
+
+  // header: transparent over the hero, white once the page scrolls (or a menu opens)
+  var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 40); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // scroll reveal: blocks fade and slide up as they enter the screen
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = document.querySelectorAll(
+    'main .section-head, main .tagline, main .lead, main .prose, main .split > *, main .teaser-media, main .teaser-text > *,' +
+    'main .grid > *, main .pillars > *, main .icon-row > a, main .carousel-track > *, main .product-top > *,' +
+    'main .layout-side > div > *, main .filterbar, main .office, main .doc-row, main .note-box, .cta-band .wrap > *');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach(function (el) {
+      if (el.closest('.hero')) return;
+      // stagger siblings in the same row
+      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.transitionDelay = Math.min(sibs % 6, 5) * 90 + 'ms';
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
 
   // mobile menu
   var toggle = document.querySelector('.menu-toggle');
   if (toggle) toggle.addEventListener('click', function () {
     var open = header.classList.toggle('nav-open');
+    header.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', open);
     toggle.textContent = open ? 'Close' : 'Menu';
   });
@@ -18,6 +49,7 @@
     var btn = mega.querySelector(':scope > button');
     var setOpen = function (open) {
       mega.classList.toggle('open', open);
+      header.classList.toggle('menu-open', open);
       btn.setAttribute('aria-expanded', open);
     };
     btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!mega.classList.contains('open')); });
@@ -61,7 +93,7 @@
       var f = c.dataset.filter, n = 0;
       document.querySelectorAll('.product-grid .product-card').forEach(function (card) {
         var hit = !f || (' ' + card.dataset.finish + ' ').indexOf(' ' + f + ' ') > -1;
-        card.hidden = !hit; if (hit) n++;
+        card.hidden = !hit; if (hit) { n++; card.classList.add('in'); }
       });
       var count = document.querySelector('[data-count]');
       if (count) count.textContent = n + ' product' + (n === 1 ? '' : 's');
