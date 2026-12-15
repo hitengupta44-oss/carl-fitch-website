@@ -85,6 +85,31 @@
     schedule();
   }
 
+  // contact page: enquiry cards pick the topic; the form sends by email (FormSubmit) without leaving the page
+  var form = document.querySelector('.contact-form');
+  if (form) {
+    var topic = document.getElementById('topic'), cardsE = document.querySelectorAll('.enquiry-card');
+    cardsE.forEach(function (c) {
+      c.addEventListener('click', function () {
+        cardsE.forEach(function (x) { x.classList.toggle('is-picked', x === c); });
+        topic.value = c.dataset.topic;
+        document.getElementById('message').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+        setTimeout(function () { form.querySelector('[name="Name"]').focus({ preventScroll: true }); }, reduce ? 0 : 600);
+      });
+    });
+    var status = form.querySelector('.form-status'), sendBtn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return;   // fall back to a normal form post
+      e.preventDefault();
+      sendBtn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
+      fetch(form.dataset.ajax, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) === 'false') throw d; }); })
+        .then(function () { form.reset(); status.className = 'form-status ok'; status.textContent = 'Thank you. Your message has been sent and the Carl Fitch India team will get back to you.'; })
+        .catch(function () { status.className = 'form-status err'; status.textContent = 'Sorry, the message could not be sent. Please try again in a moment.'; })
+        .then(function () { sendBtn.disabled = false; });
+    });
+  }
+
   // mobile menu
   var toggle = document.querySelector('.menu-toggle');
   if (toggle) toggle.addEventListener('click', function () {
