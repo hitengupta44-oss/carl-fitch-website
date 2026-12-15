@@ -101,12 +101,22 @@
     form.addEventListener('submit', function (e) {
       if (!window.fetch || !window.FormData) return;   // fall back to a normal form post
       e.preventDefault();
-      sendBtn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
-      fetch(form.dataset.ajax, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
-        .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) === 'false') throw d; }); })
+      sendBtn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending your message…';
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var slow = setTimeout(function () { status.textContent = 'Still sending, please keep this page open…'; }, 4000);
+      var stop = ctrl ? setTimeout(function () { ctrl.abort(); }, 60000) : null;
+      fetch(form.dataset.ajax, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            if (!r.ok || String(d.success) === 'false') throw new Error(d.message || ('The form service answered ' + r.status + '.'));
+          });
+        })
         .then(function () { form.reset(); status.className = 'form-status ok'; status.textContent = 'Thank you. Your message has been sent and the Carl Fitch India team will get back to you.'; })
-        .catch(function () { status.className = 'form-status err'; status.textContent = 'Sorry, the message could not be sent. Please try again in a moment.'; })
-        .then(function () { sendBtn.disabled = false; });
+        .catch(function (err) {
+          status.className = 'form-status err';
+          status.textContent = 'Sorry, the message could not be sent. ' + (err && err.name === 'AbortError' ? 'The form service did not answer in time.' : (err && err.message && !/fetch/i.test(err.message) ? err.message : 'Please check your connection and try again.'));
+        })
+        .then(function () { clearTimeout(slow); clearTimeout(stop); sendBtn.disabled = false; });
     });
   }
 
