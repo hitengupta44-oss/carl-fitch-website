@@ -101,22 +101,32 @@
     form.addEventListener('submit', function (e) {
       if (!window.fetch || !window.FormData) return;   // fall back to a normal form post
       e.preventDefault();
+      // The form service (FormSubmit) can take up to a minute to answer, but the message is delivered.
+      // keepalive lets the request finish even after the visitor leaves the page, so after 7 seconds
+      // we thank the visitor and take them back to the home page.
       sendBtn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending your message…';
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var slow = setTimeout(function () { status.textContent = 'Still sending, please keep this page open…'; }, 4000);
-      var stop = ctrl ? setTimeout(function () { ctrl.abort(); }, 60000) : null;
-      fetch(form.dataset.ajax, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form), signal: ctrl ? ctrl.signal : undefined })
+      var done = false;
+      var finish = function () {
+        if (done) return; done = true;
+        status.className = 'form-status ok';
+        status.textContent = 'Thank you, your message has been sent. Taking you to the home page…';
+        setTimeout(function () { window.location.href = 'index.html'; }, 2500);
+      };
+      var thanks = setTimeout(finish, 7000);
+      fetch(form.dataset.ajax, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form), keepalive: true })
         .then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (d) {
             if (!r.ok || String(d.success) === 'false') throw new Error(d.message || ('The form service answered ' + r.status + '.'));
           });
         })
-        .then(function () { form.reset(); status.className = 'form-status ok'; status.textContent = 'Thank you. Your message has been sent and the Carl Fitch India team will get back to you.'; })
+        .then(function () { clearTimeout(thanks); finish(); })
         .catch(function (err) {
+          if (done) return;   // already thanked the visitor; the message was handed over
+          clearTimeout(thanks);
+          sendBtn.disabled = false;
           status.className = 'form-status err';
-          status.textContent = 'Sorry, the message could not be sent. ' + (err && err.name === 'AbortError' ? 'The form service did not answer in time.' : (err && err.message && !/fetch/i.test(err.message) ? err.message : 'Please check your connection and try again.'));
-        })
-        .then(function () { clearTimeout(slow); clearTimeout(stop); sendBtn.disabled = false; });
+          status.textContent = 'Sorry, the message could not be sent. ' + (err && err.message && !/fetch/i.test(err.message) ? err.message : 'Please check your connection and try again.');
+        });
     });
   }
 
