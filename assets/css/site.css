@@ -500,6 +500,34 @@ body:not(.has-hero) .site-header::after { transform: scaleX(1); }
   .enquiry-card { min-height: 0; }
 }
 
+/* ---------- running category bar (home) ---------- */
+.run-bar { background: #fff; border-bottom: 1px solid var(--line); overflow: hidden; position: relative; padding: 26px 0; }
+.run-bar::before, .run-bar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2; pointer-events: none; }
+.run-bar::before { left: 0; background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
+.run-bar::after { right: 0; background: linear-gradient(270deg, #fff, rgba(255,255,255,0)); }
+.run-track { display: flex; width: max-content; animation: runBar 55s linear infinite; }
+.run-bar:hover .run-track, .run-bar:focus-within .run-track { animation-play-state: paused; }
+.run-set { display: flex; }
+.run-set a { flex: none; width: 150px; margin: 0 6px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; text-decoration: none; color: var(--ink); padding: 6px 4px; transition: transform .3s var(--ease); }
+.run-set a img { width: 64px; height: 64px; object-fit: contain; transition: transform .3s var(--ease); }
+.run-set a strong { font-size: 13px; font-weight: 500; line-height: 1.3; }
+.run-set a:hover { transform: translateY(-4px); }
+.run-set a:hover img { transform: scale(1.08); }
+.run-set a:hover strong { color: var(--red); }
+@keyframes runBar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 620px) {
+  .run-set a { width: 116px; margin: 0 2px; }
+  .run-set a img { width: 52px; height: 52px; }
+  .run-set a strong { font-size: 12px; }
+  .run-bar::before, .run-bar::after { width: 40px; }
+  .run-track { animation-duration: 40s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .run-bar { overflow-x: auto; }
+  .run-track { animation: none; }
+  .run-set[aria-hidden] { display: none; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
   .icon-row { grid-template-columns: repeat(5, 1fr); row-gap: 14px; }
