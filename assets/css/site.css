@@ -618,3 +618,23 @@ body:not(.has-hero) .site-header::after { transform: scaleX(1); }
 .office-card address { font-style: normal; color: var(--muted); font-size: 15px; line-height: 1.55; }
 .office-web { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
 .office-web a { color: var(--ink); font-weight: 600; margin-left: 6px; }
+
+/* footer: address in two lines, email link */
+.footer-contact { max-width: 540px; }
+.footer-addr span { display: block; }
+@media (min-width: 981px) { .footer-addr span { white-space: nowrap; } }
+
+/* running band: black with white icons */
+.run-bar { background: #000; border-bottom: none; }
+.run-bar::before { background: linear-gradient(90deg, #000, rgba(0,0,0,0)); }
+.run-bar::after { background: linear-gradient(270deg, #000, rgba(0,0,0,0)); }
+.run-set a { color: #fff; }
+.run-set a img { filter: brightness(0) invert(1); }
+.run-set a:hover strong { color: #fff; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+
+/* Contact us button: two corners cut (top-left and bottom-right) */
+.header-cta .btn, .btn.mobile-cta { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); padding-left: 20px; padding-right: 20px; }
+
+/* contact page: "Global Website:" label above the group link */
+.office-web-label { display: block; margin-bottom: 4px; }
+.office-web a { margin-left: 0; }
