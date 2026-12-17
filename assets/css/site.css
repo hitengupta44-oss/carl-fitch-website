@@ -674,3 +674,6 @@ body:not(.has-hero) .site-header::after { transform: scaleX(1); }
 /* home banner: the header's dark shading sits behind the logo, so the white logo shows at full white */
 .has-hero .site-header .logo { position: relative; z-index: 1; }
 .has-hero .site-header .logo img { opacity: 1; filter: none; }
+
+/* white Carl Fitch logo over the hero: pure white, fully opaque */
+.has-hero .site-header .logo .logo-light { filter: brightness(0) invert(1); opacity: 1; }
