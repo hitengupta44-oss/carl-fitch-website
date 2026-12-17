@@ -668,5 +668,9 @@ body:not(.has-hero) .site-header::after { transform: scaleX(1); }
 .hero-actions { gap: 8px; margin-top: 20px; }
 .hero-actions .btn { min-height: 34px; padding: 6px 12px; font-size: 12px; gap: 6px; }
 
-/* carlfitch.com: smaller "explore our solutions" button in the hero */
+/* carlfitch.com: smaller buttons in the hero */
 .hero-actions .btn-compact { min-height: 44px; padding: 10px 18px; font-size: 13px; gap: 10px; }
+
+/* home banner: the header's dark shading sits behind the logo, so the white logo shows at full white */
+.has-hero .site-header .logo { position: relative; z-index: 1; }
+.has-hero .site-header .logo img { opacity: 1; filter: none; }
