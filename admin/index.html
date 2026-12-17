@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Image admin | Carl Fitch India</title>
+<link rel="icon" href="../assets/img/brand/logo-dark.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- sign in -->
+<main id="login" class="login" hidden>
+  <form id="login-form" class="login-card" autocomplete="on">
+    <img src="../assets/img/brand/logo-dark.png" alt="Carl Fitch India" class="login-logo">
+    <h1>Image admin</h1>
+    <p class="muted">Sign in to change the pictures on the website.</p>
+    <label>Email<input type="email" name="email" autocomplete="username" required></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+    <button type="submit" class="btn">Sign in</button>
+    <p class="msg" id="login-msg" role="alert"></p>
+  </form>
+</main>
+
+<!-- editor -->
+<div id="app" class="app" hidden>
+  <header class="bar">
+    <img src="../assets/img/brand/logo-light.png" alt="Carl Fitch India" class="bar-logo">
+    <strong class="bar-title">Image admin</strong>
+    <div class="bar-mode" role="group" aria-label="Click mode">
+      <button type="button" data-mode="pick" class="is-on">Pick images</button>
+      <button type="button" data-mode="browse">Browse links</button>
+    </div>
+    <div class="bar-size" role="group" aria-label="Preview width">
+      <button type="button" data-w="" class="is-on">Desktop</button>
+      <button type="button" data-w="820">Tablet</button>
+      <button type="button" data-w="390">Phone</button>
+    </div>
+    <span class="grow"></span>
+    <button type="button" class="btn ghost-light" id="logout">Sign out</button>
+  </header>
+
+  <aside class="side">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="pages" class="is-on">Pages</button>
+      <button type="button" role="tab" data-tab="images">All images</button>
+    </div>
+    <input type="text" id="filter" placeholder="Filter pages" aria-label="Filter">
+    <div id="pages" class="list"></div>
+    <div id="images" class="grid" hidden></div>
+  </aside>
+
+  <section class="stage">
+    <div class="stage-top">
+      <span id="page-name" class="page-name"></span>
+      <span class="hint" id="hint">Click any picture in the preview to replace it.</span>
+      <a id="open-live" class="link" href="../index.html" target="_blank" rel="noopener">Open this page</a>
+    </div>
+    <div class="frame-box"><iframe id="frame" title="Website preview" src="../index.html"></iframe></div>
+  </section>
+
+  <aside class="changes">
+    <h2>Changes <span id="count" class="count">0</span></h2>
+    <p class="muted small" id="changes-empty">No changes yet. Pick a picture in the preview, or open "All images".</p>
+    <ul id="change-list" class="change-list"></ul>
+    <label class="small note-label">Note (optional)<input type="text" id="note" maxlength="120" placeholder="e.g. new hero photo"></label>
+    <button type="button" class="btn" id="publish" disabled>Publish to website</button>
+    <p class="msg" id="publish-msg" role="status"></p>
+  </aside>
+</div>
+
+<!-- replace dialog -->
+<dialog id="dlg" class="dlg">
+  <form method="dialog" class="dlg-body">
+    <h2>Replace picture</h2>
+    <p class="path" id="dlg-path"></p>
+    <p class="muted small" id="dlg-used"></p>
+    <div class="compare">
+      <figure><figcaption>Now</figcaption><div class="pic"><img id="dlg-old" alt=""></div><span class="small muted" id="dlg-old-size"></span></figure>
+      <figure><figcaption>New</figcaption>
+        <label class="drop" id="drop"><input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+          <img id="dlg-new" alt="" hidden><span id="drop-text">Choose a picture<br><small>or drop it here (JPG, PNG or WebP)</small></span></label>
+        <span class="small muted" id="dlg-new-size"></span></figure>
+    </div>
+    <label class="check"><input type="checkbox" id="keep-shape" checked> Keep the same shape as now (crops the centre, so the page layout does not move)</label>
+    <p class="msg" id="dlg-msg"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="dlg-cancel">Cancel</button>
+      <button type="button" class="btn" id="dlg-apply" disabled>Use this picture</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="admin.js"></script>
+</body>
+</html>

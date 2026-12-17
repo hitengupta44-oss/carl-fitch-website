@@ -3,6 +3,21 @@
 (function () {
   'use strict';
   var header = document.querySelector('.site-header');
+  // texts the script writes; the Dutch pages (lang="nl") get their own
+  var NL = document.documentElement.lang === 'nl';
+  var TXT = NL ? {
+    play: 'Dia’s afspelen', pause: 'Dia’s pauzeren', sending: 'Uw bericht wordt verzonden…',
+    thanks: 'Bedankt, uw bericht is verzonden. U gaat terug naar de homepage…',
+    fail: 'Sorry, het bericht kon niet worden verzonden. ', answered: 'De formulierdienst antwoordde ',
+    retry: 'Controleer uw verbinding en probeer het opnieuw.', close: 'Sluiten', menu: 'Menu',
+    product: 'product', products: 'producten'
+  } : {
+    play: 'Play slides', pause: 'Pause slides', sending: 'Sending your message…',
+    thanks: 'Thank you, your message has been sent. Taking you to the home page…',
+    fail: 'Sorry, the message could not be sent. ', answered: 'The form service answered ',
+    retry: 'Please check your connection and try again.', close: 'Close', menu: 'Menu',
+    product: 'product', products: 'products'
+  };
   document.documentElement.classList.add('js');
 
   // header: transparent over the hero, white once the page scrolls (or a menu opens)
@@ -65,7 +80,7 @@
     pauseBtn.addEventListener('click', function () {
       stopped = !stopped;
       hero.classList.toggle('is-stopped', stopped); hero.classList.toggle('no-auto', stopped);
-      pauseBtn.setAttribute('aria-label', stopped ? 'Play slides' : 'Pause slides');
+      pauseBtn.setAttribute('aria-label', stopped ? TXT.play : TXT.pause);
       go(cur);
     });
     var nav = hero.querySelector('.hero-nav');
@@ -104,19 +119,19 @@
       // The form service (FormSubmit) can take up to a minute to answer, but the message is delivered.
       // keepalive lets the request finish even after the visitor leaves the page, so after 7 seconds
       // we thank the visitor and take them back to the home page.
-      sendBtn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending your message…';
+      sendBtn.disabled = true; status.className = 'form-status'; status.textContent = TXT.sending;
       var done = false;
       var finish = function () {
         if (done) return; done = true;
         status.className = 'form-status ok';
-        status.textContent = 'Thank you, your message has been sent. Taking you to the home page…';
+        status.textContent = TXT.thanks;
         setTimeout(function () { window.location.href = 'index.html'; }, 2500);
       };
       var thanks = setTimeout(finish, 7000);
       fetch(form.dataset.ajax, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form), keepalive: true })
         .then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (d) {
-            if (!r.ok || String(d.success) === 'false') throw new Error(d.message || ('The form service answered ' + r.status + '.'));
+            if (!r.ok || String(d.success) === 'false') throw new Error(d.message || (TXT.answered + r.status + '.'));
           });
         })
         .then(function () { clearTimeout(thanks); finish(); })
@@ -125,7 +140,7 @@
           clearTimeout(thanks);
           sendBtn.disabled = false;
           status.className = 'form-status err';
-          status.textContent = 'Sorry, the message could not be sent. ' + (err && err.message && !/fetch/i.test(err.message) ? err.message : 'Please check your connection and try again.');
+          status.textContent = TXT.fail + (err && err.message && !/fetch/i.test(err.message) ? err.message : TXT.retry);
         });
     });
   }
@@ -136,7 +151,7 @@
     var open = header.classList.toggle('nav-open');
     header.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', open);
-    toggle.textContent = open ? 'Close' : 'Menu';
+    toggle.textContent = open ? TXT.close : TXT.menu;
   });
 
   // mega menu
@@ -191,7 +206,7 @@
         card.hidden = !hit; if (hit) { n++; card.classList.add('in'); }
       });
       var count = document.querySelector('[data-count]');
-      if (count) count.textContent = n + ' product' + (n === 1 ? '' : 's');
+      if (count) count.textContent = n + ' ' + (n === 1 ? TXT.product : TXT.products);
     });
   });
 
