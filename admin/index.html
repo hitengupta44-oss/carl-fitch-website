@@ -1,97 +1,182 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Image admin | Carl Fitch India</title>
+<title>Carl Fitch India admin</title>
 <link rel="icon" href="../assets/img/brand/logo-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
-<!-- sign in -->
-<main id="login" class="login" hidden>
-  <form id="login-form" class="login-card" autocomplete="on">
+<!-- Sign in -->
+<section class="login" id="loginView" hidden>
+  <form class="login-box" id="loginForm" novalidate>
     <img src="../assets/img/brand/logo-dark.png" alt="Carl Fitch India" class="login-logo">
-    <h1>Image admin</h1>
-    <p class="muted">Sign in to change the pictures on the website.</p>
-    <label>Email<input type="email" name="email" autocomplete="username" required></label>
-    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
-    <button type="submit" class="btn">Sign in</button>
-    <p class="msg" id="login-msg" role="alert"></p>
+    <h1>Admin sign in</h1>
+    <p class="muted">Manage the images, catalogues, products and texts on the Carl Fitch India website.</p>
+    <label>Email<input id="email" type="email" autocomplete="username" required></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn" type="submit" id="loginBtn">Sign in</button>
+    <a class="muted small" href="../index.html">← Back to website</a>
   </form>
-</main>
+</section>
 
-<!-- editor -->
-<div id="app" class="app" hidden>
+<!-- Loading -->
+<section class="loading" id="loadingView"><p>Loading…</p></section>
+
+<!-- Admin -->
+<div id="adminView" hidden>
   <header class="bar">
-    <img src="../assets/img/brand/logo-light.png" alt="Carl Fitch India" class="bar-logo">
-    <strong class="bar-title">Image admin</strong>
-    <div class="bar-mode" role="group" aria-label="Click mode">
-      <button type="button" data-mode="pick" class="is-on">Pick images</button>
-      <button type="button" data-mode="browse">Browse links</button>
+    <div class="bar-l">
+      <img src="../assets/img/brand/logo-dark.png" alt="Carl Fitch India" class="bar-logo">
+      <span class="tag">Admin</span>
     </div>
-    <div class="bar-size" role="group" aria-label="Preview width">
-      <button type="button" data-w="" class="is-on">Desktop</button>
-      <button type="button" data-w="820">Tablet</button>
-      <button type="button" data-w="390">Phone</button>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="bar-r">
+      <a class="btn ghost" href="../index.html" target="_blank" rel="noopener">Live site</a>
+      <button class="btn ghost" id="previewBtn">Preview changes</button>
+      <button class="btn" id="publishBtn">Publish</button>
+      <button class="link" id="logoutBtn">Sign out</button>
     </div>
-    <span class="grow"></span>
-    <button type="button" class="btn ghost-light" id="logout">Sign out</button>
   </header>
 
-  <aside class="side">
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" data-tab="pages" class="is-on">Pages</button>
-      <button type="button" role="tab" data-tab="images">All images</button>
-    </div>
-    <input type="text" id="filter" placeholder="Filter pages" aria-label="Filter">
-    <div id="pages" class="list"></div>
-    <div id="images" class="grid" hidden></div>
-  </aside>
+  <main class="wrap">
+    <section class="changes" id="changesBox" hidden>
+      <div class="changes-h">
+        <h2>Unpublished changes</h2>
+        <button class="link danger" id="discardBtn">Discard all changes</button>
+      </div>
+      <p class="muted">Only you can see these changes, in <b>Preview changes</b>. Visitors see them after you press <b>Publish</b>.</p>
+      <ul id="changesList"></ul>
+    </section>
 
-  <section class="stage">
-    <div class="stage-top">
-      <span id="page-name" class="page-name"></span>
-      <span class="hint" id="hint">Click any picture in the preview to replace it.</span>
-      <a id="open-live" class="link" href="../index.html" target="_blank" rel="noopener">Open this page</a>
-    </div>
-    <div class="frame-box"><iframe id="frame" title="Website preview" src="../index.html"></iframe></div>
-  </section>
+    <nav class="seg tabs" aria-label="What to manage">
+      <button data-tab="images" class="on">Images</button><button data-tab="catalogues">Catalogues</button><button data-tab="products">Products</button><button data-tab="texts">Texts</button><button data-tab="history">History</button>
+    </nav>
 
-  <aside class="changes">
-    <h2>Changes <span id="count" class="count">0</span></h2>
-    <p class="muted small" id="changes-empty">No changes yet. Pick a picture in the preview, or open "All images".</p>
-    <ul id="change-list" class="change-list"></ul>
-    <label class="small note-label">Note (optional)<input type="text" id="note" maxlength="120" placeholder="e.g. new hero photo"></label>
-    <button type="button" class="btn" id="publish" disabled>Publish to website</button>
-    <p class="msg" id="publish-msg" role="status"></p>
-  </aside>
+    <div class="intro">
+      <div class="intro-h"><h1 id="introTitle"></h1><button class="btn" id="addBtn" hidden></button></div>
+      <p class="muted" id="introText"></p>
+      <input type="search" id="filter" aria-label="Filter">
+    </div>
+
+    <div id="groups"></div>
+  </main>
 </div>
 
-<!-- replace dialog -->
-<dialog id="dlg" class="dlg">
-  <form method="dialog" class="dlg-body">
-    <h2>Replace picture</h2>
-    <p class="path" id="dlg-path"></p>
-    <p class="muted small" id="dlg-used"></p>
-    <div class="compare">
-      <figure><figcaption>Now</figcaption><div class="pic"><img id="dlg-old" alt=""></div><span class="small muted" id="dlg-old-size"></span></figure>
-      <figure><figcaption>New</figcaption>
-        <label class="drop" id="drop"><input type="file" id="file" accept="image/jpeg,image/png,image/webp">
-          <img id="dlg-new" alt="" hidden><span id="drop-text">Choose a picture<br><small>or drop it here (JPG, PNG or WebP)</small></span></label>
-        <span class="small muted" id="dlg-new-size"></span></figure>
+<!-- Preview -->
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="Preview of unpublished changes">
+  <div class="pv-top">
+    <b>Preview</b>
+    <span class="muted hide-sm" id="pvHint"></span>
+    <div class="seg" id="pvMode" role="group" aria-label="What a click does">
+      <button data-mode="browse" class="on">Look</button><button data-mode="text">Edit texts</button><button data-mode="pick">Edit images</button>
     </div>
-    <label class="check"><input type="checkbox" id="keep-shape" checked> Keep the same shape as now (crops the centre, so the page layout does not move)</label>
-    <p class="msg" id="dlg-msg"></p>
-    <div class="dlg-actions">
-      <button type="button" class="btn ghost" id="dlg-cancel">Cancel</button>
-      <button type="button" class="btn" id="dlg-apply" disabled>Use this picture</button>
+    <select id="pvPage" aria-label="Page to preview"></select>
+    <div class="seg" id="pvLang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="nl">NL</button></div>
+    <div class="seg hide-sm" id="pvSize" role="group" aria-label="Screen size">
+      <button data-w="1360" class="on">Desktop</button><button data-w="820">Tablet</button><button data-w="390">Phone</button>
     </div>
+    <button class="btn" id="pvPublish">Publish</button>
+    <button class="btn ghost" id="pvClose">Close</button>
+  </div>
+  <div class="pv-stage"><iframe id="frame" title="Website preview"></iframe><div class="pv-busy" id="pvBusy" hidden>Updating the preview…</div></div>
+</div>
+
+<!-- Confirm dialog -->
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <img id="mImg" alt="" hidden>
+    <h2 id="mTitle"></h2>
+    <p id="mText"></p>
+    <div class="modal-btns">
+      <button class="btn ghost" id="mCancel">Cancel</button>
+      <button class="btn" id="mOk"></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Edit a text -->
+<dialog class="modal" id="dlg-text">
+  <form method="dialog" class="modal-box" id="text-form">
+    <h2>Edit text</h2>
+    <label>Text<textarea id="text-new" rows="5"></textarea></label>
+    <div class="where">
+      <label class="check"><input type="radio" name="where" value="one" checked><span>Only here, on this page</span></label>
+      <label class="check"><input type="radio" name="where" value="all"><span id="where-all"></span></label>
+    </div>
+    <p class="muted small" id="text-lang"></p>
+    <p class="err" id="text-msg"></p>
+    <div class="modal-btns"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn">Save</button></div>
   </form>
 </dialog>
 
+<!-- Catalogue -->
+<dialog class="modal wide" id="dlg-cat">
+  <form method="dialog" class="modal-box" id="cat-form">
+    <h2 id="cat-head"></h2>
+    <div class="cols">
+      <div class="stack">
+        <label>Title<input type="text" name="en_title" required maxlength="120"></label>
+        <label>Division (small line above the title)<input type="text" name="en_sbu" maxlength="120"></label>
+        <label>Short description<textarea name="en_text" rows="3" maxlength="400"></textarea></label>
+        <details><summary>Dutch version (optional)</summary><div class="stack">
+          <p class="muted small">Left empty, the Dutch page shows the English text.</p>
+          <label>Title<input type="text" name="nl_title" maxlength="120"></label>
+          <label>Division<input type="text" name="nl_sbu" maxlength="120"></label>
+          <label>Short description<textarea name="nl_text" rows="3" maxlength="400"></textarea></label></div>
+        </details>
+      </div>
+      <div class="stack">
+        <label>PDF link<input type="text" name="url" required placeholder="https://drive.google.com/file/d/…"></label>
+        <p class="muted small">Upload the PDF to Google Drive, share it as "Anyone with the link: Viewer", then paste the link here. <a id="cat-test" target="_blank" rel="noopener" hidden>Test the link</a></p>
+        <div class="two"><label>Pages<input type="number" name="pages" min="1" max="5000" step="1"></label><label>Size in MB<input type="number" name="size" min="0.1" max="5000" step="0.1"></label></div>
+        <div class="pick"><img id="cat-cover" alt=""><label>Cover image<input type="file" name="cover" accept="image/jpeg,image/png,image/webp"></label></div>
+        <label class="check"><input type="checkbox" name="shown"><span>Show this catalogue on the website</span></label>
+        <label class="check"><input type="checkbox" name="home"><span>Also show it on the home page</span></label>
+      </div>
+    </div>
+    <p class="err" id="cat-msg"></p>
+    <div class="modal-btns"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn">Save</button></div>
+  </form>
+</dialog>
+
+<!-- Product added in the admin -->
+<dialog class="modal wide" id="dlg-prod">
+  <form method="dialog" class="modal-box" id="prod-form">
+    <h2 id="prod-head"></h2>
+    <div class="cols">
+      <div class="stack">
+        <label>Product range<select name="family" required></select></label>
+        <div class="two"><label>Name<input type="text" name="en_title" required maxlength="120"></label><label>Code<input type="text" name="code" required maxlength="40"></label></div>
+        <label>Points (one per line, optional)<textarea name="en_bullets" rows="4"></textarea></label>
+      </div>
+      <div class="stack">
+        <div class="pick"><img id="prod-img" alt=""><label>Main image<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label></div>
+        <details><summary>Dutch version (optional)</summary><div class="stack">
+          <p class="muted small">Left empty, the Dutch page shows the English text.</p>
+          <label>Name<input type="text" name="nl_title" maxlength="120"></label>
+          <label>Points (one per line)<textarea name="nl_bullets" rows="4"></textarea></label></div>
+        </details>
+      </div>
+    </div>
+    <div class="scroll"><table class="variants"><thead><tr><th>Code no.</th><th>Finish</th><th>Material</th><th>Grade</th><th></th></tr></thead><tbody id="variants"></tbody></table></div>
+    <button type="button" class="link left" id="add-variant">+ Add a line</button>
+    <p class="err" id="prod-msg"></p>
+    <div class="modal-btns"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn">Save</button></div>
+  </form>
+</dialog>
+
+<input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="engine.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

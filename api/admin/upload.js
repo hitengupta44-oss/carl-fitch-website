@@ -5,7 +5,7 @@ const { validPath, matchesType, uploadBlob } = require('../_lib/github');
 module.exports = async (req, res) => {
   if (!guard(req, res)) return;
   const { path, data } = req.body || {};
-  if (!validPath(path)) return send(res, 400, { error: 'Only images in assets/img can be replaced.' });
+  if (!validPath(path)) return send(res, 400, { error: 'Only pictures of the website can be replaced.' });
   if (typeof data !== 'string' || !data) return send(res, 400, { error: 'No image data.' });
   const buf = Buffer.from(data, 'base64');
   if (buf.length > 3 * 1024 * 1024) return send(res, 413, { error: 'Image is too large (max 3 MB).' });

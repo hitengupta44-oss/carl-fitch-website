@@ -1,0 +1,270 @@
+{
+ "list": [
+  {
+   "id": "profile",
+   "url": "https://drive.google.com/file/d/1-fec1SrZbhAShGM1eDmyobwzjudDIhmk/view",
+   "cover": "assets/img/covers/profile.jpg",
+   "pages": 34,
+   "size": 16.1,
+   "home": 0,
+   "hidden": false,
+   "en": {
+    "title": "Carl Fitch Profile 2026",
+    "sbu": "Company profile, MEA & India",
+    "text": "Carl Fitch India is a wholly owned Subsidiary of Carl Fitch BV, Netherlands."
+   },
+   "nl": {
+    "sbu": "Bedrijfsprofiel, MEA & India",
+    "title": "Carl Fitch Profiel 2026",
+    "text": "Carl Fitch India is een volledige dochteronderneming van Carl Fitch BV, Nederland."
+   }
+  },
+  {
+   "id": "iron",
+   "url": "https://drive.google.com/file/d/1Xn6N_apbGhSq3y39ec3YqMh6UYaofD5O/view",
+   "cover": "assets/img/covers/iron.jpg",
+   "pages": 62,
+   "size": 19.5,
+   "home": 1,
+   "hidden": false,
+   "en": {
+    "title": "Architectural Ironmongery",
+    "sbu": "Door Technology SBU",
+    "text": "Carl Fitch offers 360° solution for architectural fixture Today we are one of worlds leading Manufacturer of door technology products inter-alias Handrail, Shower…"
+   },
+   "nl": {
+    "sbu": "SBU Deurtechniek",
+    "title": "Architectonisch hang- en sluitwerk",
+    "text": "Carl Fitch biedt een 360°-oplossing voor architectonisch beslag."
+   }
+  },
+  {
+   "id": "lux",
+   "url": "https://drive.google.com/file/d/1zBWorPBBFawrOtcBdAhnCQLWcvRPgpmi/view",
+   "cover": "assets/img/covers/lux.jpg",
+   "pages": 161,
+   "size": 15.5,
+   "home": 2,
+   "hidden": false,
+   "en": {
+    "title": "Lux Lever Handles",
+    "sbu": "Door Technology SBU",
+    "text": "Each handle is pared back to its essential shape, balancing soft, ergonomic curves with a restrained, architectural silhouette."
+   },
+   "nl": {
+    "sbu": "SBU Deurtechniek",
+    "title": "Lux deurklinken",
+    "text": "Elke klink is teruggebracht tot zijn essentiële vorm, met zachte, ergonomische rondingen in balans met een ingetogen, architectonisch silhouet."
+   }
+  },
+  {
+   "id": "lock",
+   "url": "https://drive.google.com/file/d/1EnYKu6EbjqBOWAtXG3t41LQXpY7pmKGf/view",
+   "cover": "assets/img/covers/lock.jpg",
+   "pages": 50,
+   "size": 14.3,
+   "home": 0,
+   "hidden": false,
+   "en": {
+    "title": "Acconsys Digital Door Locks",
+    "sbu": "Access solutions",
+    "text": "Acconsys is wholly owned subsidiary of CARL FITCH."
+   },
+   "nl": {
+    "sbu": "Toegangsoplossingen",
+    "title": "Acconsys digitale deursloten",
+    "text": "Acconsys is een volledige dochteronderneming van Carl Fitch B.V., Nederland, en levert geavanceerde digitale deursloten voor de veranderende beveiligingsbehoeften van…"
+   }
+  },
+  {
+   "id": "window",
+   "url": "https://drive.google.com/file/d/1axos_7rHxoFTjOHFjBEJqRBlMrfh_p4q/view",
+   "cover": "assets/img/covers/window.jpg",
+   "pages": 103,
+   "size": 32.4,
+   "home": 0,
+   "hidden": false,
+   "en": {
+    "title": "Door & Window System Hardware",
+    "sbu": "Door Technology SBU",
+    "text": "The window hardware system solutions come with well designed handle, easy-installed friction stay which is with the good sliding and load-bearing function and being well…"
+   },
+   "nl": {
+    "sbu": "SBU Deurtechniek",
+    "title": "Systeembeslag voor deuren & ramen",
+    "text": "De raambeslagsystemen worden geleverd met een goed ontworpen greep en een eenvoudig te monteren frictieschaar met soepele schuif- en draagfunctie, ontworpen om aan te…"
+   }
+  },
+  {
+   "id": "system",
+   "url": "https://drive.google.com/file/d/1GhqTtlfo6JmEcr7FfFSdg6TA4s247E-t/view",
+   "cover": "assets/img/covers/system.jpg",
+   "pages": 74,
+   "size": 39.8,
+   "home": 5,
+   "hidden": false,
+   "en": {
+    "title": "System 2026: Balustrades & Glass Railings",
+    "sbu": "Handrail & glass balustrade systems",
+    "text": "With Carl Fitch you can create your individual design and combine the elements as you like: You can either choose the required components from one of our systems or…"
+   },
+   "nl": {
+    "sbu": "Leuning- & glazen balustradesystemen",
+    "title": "System 2026: balustrades & glazen hekwerken",
+    "text": "Met Carl Fitch maakt u uw eigen ontwerp en combineert u de elementen zoals u wilt: kies de benodigde componenten uit een van onze systemen of combineer producten uit…"
+   }
+  },
+  {
+   "id": "partition",
+   "url": "https://drive.google.com/file/d/15vQt4JGgl0fwXTWySh3-AdlJBXHlkEnN/view",
+   "cover": "assets/img/covers/partition.jpg",
+   "pages": 28,
+   "size": 11.2,
+   "home": 0,
+   "hidden": false,
+   "en": {
+    "title": "Partition Walls",
+    "sbu": "Interior partition systems",
+    "text": "Interior partition systems"
+   },
+   "nl": {
+    "sbu": "Binnenwandsystemen",
+    "title": "Scheidingswanden",
+    "text": "Binnenwandsystemen"
+   }
+  },
+  {
+   "id": "shower",
+   "url": "https://drive.google.com/file/d/1Iwgn-PBi0NwskDmm9DjtaSjXkPUZDDPQ/view",
+   "cover": "assets/img/covers/shower.jpg",
+   "pages": 51,
+   "size": 34.5,
+   "home": 0,
+   "hidden": false,
+   "en": {
+    "title": "Shower Enclosure System",
+    "sbu": "Glass technology",
+    "text": "At Carl Fitch, we are fully aware that every type of space—whether an architectural project, an interior environment, or a custom installation—deserves the right solution."
+   },
+   "nl": {
+    "sbu": "Glastechniek",
+    "title": "Douchecabinesysteem",
+    "text": "Bij Carl Fitch weten we dat elke ruimte, of het nu gaat om een architectonisch project, een interieur of een maatwerkinstallatie, de juiste oplossing verdient."
+   }
+  },
+  {
+   "id": "pyrox",
+   "url": "https://drive.google.com/file/d/1R-kHNmZNVjaNVb01PVmRQSdJRwpwBBXo/view",
+   "cover": "assets/img/covers/pyrox.jpg",
+   "pages": 77,
+   "size": 21.3,
+   "home": 4,
+   "hidden": false,
+   "en": {
+    "title": "Pyrox Fire Glass & Panic Exit System",
+    "sbu": "Fire & life safety",
+    "text": "Pyrox by CarlFitch delivers advanced fire safety and exit solutions designed to enhance protection, reliability, and modern infrastructure needs."
+   },
+   "nl": {
+    "sbu": "Brand- & persoonsveiligheid",
+    "title": "Pyrox brandwerend glas & panieksluitingen",
+    "text": "Pyrox by Carl Fitch levert geavanceerde brandveiligheids- en vluchtwegoplossingen voor betere bescherming, betrouwbaarheid en moderne infrastructuur."
+   }
+  },
+  {
+   "id": "louver",
+   "url": "https://drive.google.com/file/d/1TjtD4ZgpIhi6Nm5E5MzCbM1j_FaJOPXn/view",
+   "cover": "assets/img/covers/louver.jpg",
+   "pages": 78,
+   "size": 18.4,
+   "home": 3,
+   "hidden": false,
+   "en": {
+    "title": "Louver, Baffle, Cladding & Ceiling",
+    "sbu": "Facade Systems SBU",
+    "text": "Carl Fitch delivers innovative architectural louvers and ceiling baffle systems that combine performance, precision, and contemporary design."
+   },
+   "nl": {
+    "sbu": "SBU Gevelsystemen",
+    "title": "Lamellen, baffles, gevelbekleding & plafonds",
+    "text": "Carl Fitch levert innovatieve architectonische lamellen en plafondbaffles die prestaties, precisie en hedendaags design combineren."
+   }
+  },
+  {
+   "id": "perf",
+   "url": "https://drive.google.com/file/d/10qZCG4RMxpfozA55Fi00-DWxP_T9kXKM/view",
+   "cover": "assets/img/covers/perf.jpg",
+   "pages": 115,
+   "size": 39.9,
+   "home": 0,
+   "hidden": false,
+   "en": {
+    "title": "Perforated Facade Systems",
+    "sbu": "Facade Systems SBU",
+    "text": "Carl Fitch offers innovative perforated façade systems that combine architectural creativity, precision engineering, and functional performance."
+   },
+   "nl": {
+    "sbu": "SBU Gevelsystemen",
+    "title": "Geperforeerde gevelsystemen",
+    "text": "Carl Fitch biedt innovatieve geperforeerde gevelsystemen die architectonische creativiteit, precisietechniek en functionele prestaties combineren."
+   }
+  },
+  {
+   "id": "bollard",
+   "url": "https://drive.google.com/file/d/1Cmk7YCNpzrjkgzbyIg3Ad5H2jrqzz74D/view",
+   "cover": "assets/img/covers/bollard.jpg",
+   "pages": 31,
+   "size": 11.5,
+   "home": 0,
+   "hidden": false,
+   "en": {
+    "title": "Bollards",
+    "sbu": "Perimeter protection",
+    "text": "An extensive range of durable bollards The CARL FITCH range of steel and stainless steel bollards is based around standard circular tubular sections, with varying…"
+   },
+   "nl": {
+    "sbu": "Perimeterbeveiliging",
+    "title": "Verkeerspalen",
+    "text": "Een uitgebreid assortiment duurzame verkeerspalen."
+   }
+  },
+  {
+   "id": "tactile",
+   "url": "https://drive.google.com/file/d/1NUZZ8oiWv3zYhom35Xi4QiWGBk3nO1l4/view",
+   "cover": "assets/img/covers/tactile.jpg",
+   "pages": 18,
+   "size": 18.1,
+   "home": 0,
+   "hidden": false,
+   "en": {
+    "title": "Tactile Studs & Strips",
+    "sbu": "Signage & Tactile SBU",
+    "text": "At CARL FITCH, we believe accessibility is the foundation of inclusive design."
+   },
+   "nl": {
+    "sbu": "SBU Bewegwijzering & tactiel",
+    "title": "Tactiele noppen & stroken",
+    "text": "Bij Carl Fitch geloven we dat toegankelijkheid de basis is van inclusief ontwerp."
+   }
+  },
+  {
+   "id": "sign",
+   "url": "https://drive.google.com/file/d/1d5QEyLqb8BeOHOutNYmClauiT-slWHrC/view",
+   "cover": "assets/img/covers/sign.jpg",
+   "pages": 50,
+   "size": 16.5,
+   "home": 6,
+   "hidden": false,
+   "en": {
+    "title": "Signθ Signage Systems",
+    "sbu": "Subway, Highway & Airport SBU",
+    "text": "Signθ Headquarters and production facility Signθ, a brand by CarlFitch, is a globally recognized manufacturer of advanced graphic films, reflective materials, and…"
+   },
+   "nl": {
+    "sbu": "SBU Metro, snelweg & luchthaven",
+    "title": "Signθ bewegwijzeringssystemen",
+    "text": "Hoofdkantoor en productiefaciliteit van Signθ."
+   }
+  }
+ ]
+}

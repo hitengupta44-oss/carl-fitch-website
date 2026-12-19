@@ -677,3 +677,9 @@ body:not(.has-hero) .site-header::after { transform: scaleX(1); }
 
 /* white Carl Fitch logo over the hero: pure white, fully opaque */
 .has-hero .site-header .logo .logo-light { filter: brightness(0) invert(1); opacity: 1; }
+
+/* Group headings in the product dropdown: plain options so page translators can translate them */
+select option.opt-group { font-weight: 700; color: #111; background: #eee; }
+
+/* products and catalogues hidden in the admin */
+.is-off { display: none !important; }

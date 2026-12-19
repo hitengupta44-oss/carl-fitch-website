@@ -175,6 +175,27 @@
       t.addEventListener('mouseenter', function () { if (window.innerWidth > 980) show(t); });
       t.addEventListener('focus', function () { show(t); });
     });
+    // the picture follows the product being pointed at (its page banner), and goes back to the group's own
+    mega.querySelectorAll('.mega-panel').forEach(function (p) {
+      var feat = p.querySelector('.mega-feature'), links = p.querySelectorAll('a[data-hero]');
+      if (!feat || !links.length) return;
+      var img = feat.querySelector('img'), cap = feat.querySelector('span'), want = '';
+      var own = { src: img.getAttribute('src'), text: cap.textContent, href: feat.getAttribute('href') };
+      var set = function (d) {
+        want = d.src;
+        var pre = new Image();   // change picture and name together, once the picture is ready
+        pre.onload = function () {
+          if (want !== d.src) return;
+          img.setAttribute('src', d.src); cap.textContent = d.text; feat.setAttribute('href', d.href);
+        };
+        pre.src = d.src;
+      };
+      links.forEach(function (a) {
+        var d = { src: a.dataset.hero, text: a.textContent, href: a.getAttribute('href') };
+        ['mouseenter', 'focus'].forEach(function (ev) { a.addEventListener(ev, function () { if (window.innerWidth > 980) set(d); }); });
+      });
+      tabs.forEach(function (t) { ['mouseenter', 'focus'].forEach(function (ev) { t.addEventListener(ev, function () { set(own); }); }); });
+    });
   }
 
   // carousels

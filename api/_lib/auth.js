@@ -91,6 +91,9 @@ function guard(req, res, needLogin = true) {
   return true;
 }
 
+// Signature for values the browser carries between calls of one publish.
+const sign = (s) => crypto.createHmac('sha256', key()).update('part|' + s).digest('hex');
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-module.exports = { checkLogin, makeToken, signedIn, setCookie, send, guard, sleep, configured };
+module.exports = { checkLogin, makeToken, signedIn, setCookie, send, guard, sleep, configured, sign, same };
